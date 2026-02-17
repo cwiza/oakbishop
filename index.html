@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oak Bishop Content Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-gray-900">Oak Bishop</h1>
+                        <p class="text-xs text-gray-500">Content Studio</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showTab('ideas')" id="tab-ideas" class="tab-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">
+                        Content Ideas
+                    </button>
+                    <button onclick="showTab('analytics')" id="tab-analytics" class="tab-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">
+                        Analytics
+                    </button>
+                    <button onclick="showTab('upload')" id="tab-upload" class="tab-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">
+                        Upload
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Content Ideas Tab -->
+        <div id="ideas-tab" class="tab-content">
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">This Week's Content Ideas</h2>
+                        <p class="mt-2 text-gray-600">AI-generated based on your top-performing content</p>
+                    </div>
+                    <button onclick="generateNewIdeas()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Generate New Ideas</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Insights Banner -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
+                <div class="flex items-start">
+                    <svg class="w-6 h-6 text-blue-600 mt-0.5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div>
+                        <h3 class="font-semibold text-blue-900">Weekly Insights</h3>
+                        <p class="text-sm text-blue-800 mt-1">Videos under 30 seconds get 2.3x more engagement. Your "morning routine" content performs best on Sundays at 8 AM.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Ideas Grid -->
+            <div id="ideas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Ideas will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics-tab" class="tab-content hidden">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Performance Analytics</h2>
+                <p class="mt-2 text-gray-600">Your content performance over the last 30 days</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Total Views</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">47.2K</p>
+                        </div>
+                        <div class="bg-green-100 rounded-full p-3">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-sm text-green-600 mt-2">↑ 23% vs last month</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Engagement Rate</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">8.4%</p>
+                        </div>
+                        <div class="bg-blue-100 rounded-full p-3">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-sm text-blue-600 mt-2">↑ 12% vs last month</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">New Followers</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">1,247</p>
+                        </div>
+                        <div class="bg-purple-100 rounded-full p-3">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-sm text-purple-600 mt-2">↑ 31% vs last month</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Click-Through</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">3.2%</p>
+                        </div>
+                        <div class="bg-yellow-100 rounded-full p-3">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-sm text-yellow-600 mt-2">↑ 8% vs last month</p>
+                </div>
+            </div>
+
+            <!-- Top Performing Content -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">Top Performing Content</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-purple-600 text-white w-8 h-8 rounded flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <p class="font-semibold text-gray-900">5-Minute Morning Skincare Routine</p>
+                                <p class="text-sm text-gray-600">Instagram Reel • Posted Feb 10</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-gray-900">12.3K views</p>
+                            <p class="text-sm text-green-600">9.2% engagement</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-purple-600 text-white w-8 h-8 rounded flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Why Men Need Moisturizer</p>
+                                <p class="text-sm text-gray-600">TikTok • Posted Feb 8</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-gray-900">8.9K views</p>
+                            <p class="text-sm text-green-600">7.8% engagement</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-purple-600 text-white w-8 h-8 rounded flex items-center justify-center font-bold">3</div>
+                            <div>
+                                <p class="font-semibold text-gray-900">Common Skincare Mistakes</p>
+                                <p class="text-sm text-gray-600">YouTube Short • Posted Feb 5</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-gray-900">6.4K views</p>
+                            <p class="text-sm text-green-600">6.1% engagement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div id="upload-tab" class="tab-content hidden">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Upload & Schedule</h2>
+                <p class="mt-2 text-gray-600">Upload your video and schedule across all platforms</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow p-8">
+                <!-- Upload Area -->
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center mb-6 hover:border-purple-400 transition-colors cursor-pointer">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <p class="mt-4 text-lg text-gray-600">Drag and drop your video here, or click to browse</p>
+                    <p class="mt-2 text-sm text-gray-500">MP4, MOV up to 500MB</p>
+                </div>
+
+                <!-- Platform Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-3">Select Platforms</label>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-purple-400 transition-colors">
+                            <input type="checkbox" checked class="w-5 h-5 text-purple-600">
+                            <span class="font-medium">Instagram</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-purple-400 transition-colors">
+                            <input type="checkbox" checked class="w-5 h-5 text-purple-600">
+                            <span class="font-medium">TikTok</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-purple-400 transition-colors">
+                            <input type="checkbox" checked class="w-5 h-5 text-purple-600">
+                            <span class="font-medium">YouTube</span>
+                        </label>
+                        <label class="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-purple-400 transition-colors">
+                            <input type="checkbox" class="w-5 h-5 text-purple-600">
+                            <span class="font-medium">Facebook</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Caption -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Caption (AI-Generated)</label>
+                    <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Caption will be auto-generated based on your video content...">Transform your skin in 5 minutes! Here's my essential morning routine that actually works. 💪
+
+Products: Oak Bishop Morning Essentials Kit
+
+#mensgrooming #skincare #morningroutine #oakbishop</textarea>
+                    <button class="mt-2 text-sm text-purple-600 hover:text-purple-700 font-medium">✨ Regenerate Caption</button>
+                </div>
+
+                <!-- Schedule -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Schedule</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <input type="time" value="08:00" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    <p class="mt-2 text-sm text-gray-600">🎯 Recommended: Sunday 8:00 AM (based on your audience data)</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex space-x-4">
+                    <button class="flex-1 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                        Schedule Post
+                    </button>
+                    <button class="px-6 py-3 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                        Save as Draft
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Mock content ideas data
+        const mockIdeas = [
+            {
+                title: "5 Skincare Myths Men Still Believe",
+                hook: "If you're washing your face with bar soap, we need to talk...",
+                script: "Hook: 'If you're washing your face with bar soap, we need to talk...'\n\nMyth #1: Real men don't need skincare\nMyth #2: Expensive always means better\nMyth #3: You only need sunscreen at the beach\nMyth #4: One product does it all\nMyth #5: Skincare is too complicated\n\nCTA: Link in bio for the simple 3-step routine that changed everything.",
+                format: "Instagram Reel",
+                duration: "45 seconds",
+                hashtags: "#mensgrooming #skincareformen #skincaremyths #oakbishop",
+                bestTime: "Sunday 8:00 AM",
+                estimatedReach: "8K-12K views"
+            },
+            {
+                title: "Morning Routine vs Evening Routine",
+                hook: "Same guy, different energy. Here's why both matter...",
+                script: "Split screen showing:\n\nMORNING (left):\n- Gentle cleanser\n- Vitamin C serum\n- SPF moisturizer\n- Ready to face the day\n\nEVENING (right):\n- Deep cleanser\n- Retinol treatment\n- Night cream\n- Recovery mode ON\n\nYour skin works differently AM vs PM. Give it what it needs, when it needs it.",
+                format: "TikTok/Reel",
+                duration: "30 seconds",
+                hashtags: "#morningroutine #eveningroutine #skincare #menshealth",
+                bestTime: "Monday 7:00 AM",
+                estimatedReach: "10K-15K views"
+            },
+            {
+                title: "What I Wish I Knew About Skincare at 25",
+                hook: "To my younger self: Start now, thank me later...",
+                script: "If I could go back to 25, I'd tell myself:\n\n1. Sunscreen isn't optional - it's insurance for your face\n2. That 'manly' 3-in-1 body wash? Not for your face, bro\n3. Moisturizer isn't 'feminine' - it's functional\n4. Invest in your skin, it's the only one you've got\n5. Consistency beats perfection every time\n\nDon't wait until you see the damage. Start simple, start now.",
+                format: "YouTube Short",
+                duration: "60 seconds",
+                hashtags: "#skincaretips #menskincare #antiaging #selfcare",
+                bestTime: "Sunday 8:30 AM",
+                estimatedReach: "6K-9K views"
+            },
+            {
+                title: "Debunking the 'Expensive = Better' Myth",
+                hook: "Paid $150 for this moisturizer. Here's what I learned...",
+                script: "I used to think expensive meant better.\n\n$150 luxury cream vs $35 Oak Bishop formula:\n\nWhat actually matters:\n✓ Ingredients that work (not marketing)\n✓ Proper formulation\n✓ Your skin type\n✗ Celebrity endorsements\n✗ Fancy packaging\n✗ Price tag\n\nThe $150 cream? Mostly fragrance and hope.\nThe $35 cream? Science-backed actives.\n\nYour money. Choose wisely.",
+                format: "Instagram Reel",
+                duration: "45 seconds",
+                hashtags: "#skincaretips #budgetskincare #smartskincare #oakbishop",
+                bestTime: "Tuesday 6:00 PM",
+                estimatedReach: "7K-11K views"
+            },
+            {
+                title: "The Only 3 Products Every Guy Needs",
+                hook: "Overwhelmed by skincare? You only need 3 things...",
+                script: "Stop. Overthinking. This.\n\nYou don't need 12 products. You need 3:\n\n1. CLEANSER\nWash your face. Not with body soap. With actual face cleanser.\n\n2. MOISTURIZER\nHydration = healthy skin. Non-negotiable.\n\n3. SUNSCREEN\nSun damage is permanent. Prevention is cheap.\n\nThat's it. 90 seconds in the morning. Done.\n\nOak Bishop starter kit has all three. Link in bio.",
+                format: "TikTok",
+                duration: "30 seconds",
+                hashtags: "#skincarebasics #mensgrooming #simpleskincare #skincare101",
+                bestTime: "Wednesday 8:00 AM",
+                estimatedReach: "12K-18K views"
+            },
+            {
+                title: "Gym Bro Skincare: Pre vs Post Workout",
+                hook: "You take pre-workout seriously. What about your skin?",
+                script: "PRE-WORKOUT:\n- Quick cleanse to remove dirt/oil\n- Light moisturizer (no heavy stuff that'll sweat off)\n- You're good to go\n\nPOST-WORKOUT:\n- DON'T wait - bacteria loves sweat\n- Proper cleanse ASAP\n- Moisturize while skin is damp\n- Sunscreen if you're heading out\n\nYou don't skip leg day. Don't skip skincare.\n\n#gymlife meets #skincare",
+                format: "Instagram Reel",
+                duration: "35 seconds",
+                hashtags: "#gymskincare #fitnessskincare #menshealth #oakbishop",
+                bestTime: "Monday 5:00 AM",
+                estimatedReach: "9K-14K views"
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showTab('ideas');
+            displayIdeas(mockIdeas);
+        });
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active state from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-gray-100', 'text-gray-900');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Add active state to button
+            document.getElementById('tab-' + tabName).classList.add('bg-gray-100', 'text-gray-900');
+        }
+
+        function displayIdeas(ideas) {
+            const grid = document.getElementById('ideas-grid');
+            grid.innerHTML = ideas.map((idea, index) => `
+                <div class="bg-white rounded-lg shadow card-hover overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">${idea.format}</span>
+                            <span class="text-sm text-gray-500">${idea.duration}</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">${idea.title}</h3>
+                        <p class="text-gray-600 mb-4 italic">"${idea.hook}"</p>
+                        
+                        <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                            <p class="text-sm text-gray-700 whitespace-pre-line">${idea.script.substring(0, 150)}...</p>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4 text-sm">
+                            <div class="flex items-center text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                </svg>
+                                ${idea.hashtags}
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Best time: ${idea.bestTime}
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                                Estimated: ${idea.estimatedReach}
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button onclick="useIdea(${index})" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                                ✓ Use This Idea
+                            </button>
+                            <button onclick="viewFullScript(${index})" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                                View Script
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function useIdea(index) {
+            const idea = mockIdeas[index];
+            alert(`Great choice! "${idea.title}" has been moved to your content calendar.\n\nNext steps:\n1. Film your video\n2. Upload via the Upload tab\n3. Schedule for ${idea.bestTime}`);
+        }
+
+        function viewFullScript(index) {
+            const idea = mockIdeas[index];
+            alert(`FULL SCRIPT: ${idea.title}\n\n${idea.script}\n\nHashtags: ${idea.hashtags}\n\nRecommended posting time: ${idea.bestTime}\nEstimated reach: ${idea.estimatedReach}`);
+        }
+
+        function generateNewIdeas() {
+            const button = event.target;
+            button.innerHTML = '<svg class="animate-spin h-5 w-5 mx-auto" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = '<svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Generate New Ideas</span>';
+                button.disabled = false;
+                
+                // Show success notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg';
+                notification.textContent = '✓ Generated 6 new content ideas based on your latest analytics!';
+                document.body.appendChild(notification);
+                
+                setTimeout(() => notification.remove(), 3000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
