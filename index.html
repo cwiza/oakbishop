@@ -38,6 +38,9 @@
                     <button onclick="showTab('analytics')" id="tab-analytics" class="tab-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">
                         Analytics
                     </button>
+                    <button onclick="showTab('saved')" id="tab-saved" class="tab-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">
+                        Saved Ideas <span id="saved-count" class="ml-1 bg-purple-600 text-white text-xs px-1.5 py-0.5 rounded-full hidden">0</span>
+                    </button>
                     <button onclick="showTab('upload')" id="tab-upload" class="tab-btn px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100">
                         Upload
                     </button>
@@ -206,6 +209,22 @@
             </div>
         </div>
 
+        <!-- Saved Ideas Tab -->
+        <div id="saved-tab" class="tab-content hidden">
+            <div class="mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">Saved Ideas</h2>
+                        <p class="mt-2 text-gray-600">Your bookmarked content ideas</p>
+                    </div>
+                    <button onclick="clearSavedIdeas()" class="text-red-500 hover:text-red-700 text-sm font-medium">Clear All</button>
+                </div>
+            </div>
+            <div id="saved-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <p id="no-saved" class="text-gray-500 col-span-2 text-center py-12">No saved ideas yet. Browse Content Ideas and hit ♡ Save to bookmark them here.</p>
+            </div>
+        </div>
+
         <!-- Upload Tab -->
         <div id="upload-tab" class="tab-content hidden">
             <div class="mb-8">
@@ -286,173 +305,346 @@ Products: Oak Bishop Morning Essentials Kit
     </main>
 
     <script>
-        // Mock content ideas data
-        const mockIdeas = [
+        // Full idea pool — generate picks 6 random ideas each time
+        const ideaPool = [
             {
                 title: "5 Skincare Myths Men Still Believe",
                 hook: "If you're washing your face with bar soap, we need to talk...",
                 script: "Hook: 'If you're washing your face with bar soap, we need to talk...'\n\nMyth #1: Real men don't need skincare\nMyth #2: Expensive always means better\nMyth #3: You only need sunscreen at the beach\nMyth #4: One product does it all\nMyth #5: Skincare is too complicated\n\nCTA: Link in bio for the simple 3-step routine that changed everything.",
-                format: "Instagram Reel",
-                duration: "45 seconds",
+                format: "Instagram Reel", duration: "45 seconds",
                 hashtags: "#mensgrooming #skincareformen #skincaremyths #oakbishop",
-                bestTime: "Sunday 8:00 AM",
-                estimatedReach: "8K-12K views"
+                bestTime: "Sunday 8:00 AM", estimatedReach: "8K-12K views"
             },
             {
                 title: "Morning Routine vs Evening Routine",
                 hook: "Same guy, different energy. Here's why both matter...",
                 script: "Split screen showing:\n\nMORNING (left):\n- Gentle cleanser\n- Vitamin C serum\n- SPF moisturizer\n- Ready to face the day\n\nEVENING (right):\n- Deep cleanser\n- Retinol treatment\n- Night cream\n- Recovery mode ON\n\nYour skin works differently AM vs PM. Give it what it needs, when it needs it.",
-                format: "TikTok/Reel",
-                duration: "30 seconds",
+                format: "TikTok/Reel", duration: "30 seconds",
                 hashtags: "#morningroutine #eveningroutine #skincare #menshealth",
-                bestTime: "Monday 7:00 AM",
-                estimatedReach: "10K-15K views"
+                bestTime: "Monday 7:00 AM", estimatedReach: "10K-15K views"
             },
             {
                 title: "What I Wish I Knew About Skincare at 25",
                 hook: "To my younger self: Start now, thank me later...",
                 script: "If I could go back to 25, I'd tell myself:\n\n1. Sunscreen isn't optional - it's insurance for your face\n2. That 'manly' 3-in-1 body wash? Not for your face, bro\n3. Moisturizer isn't 'feminine' - it's functional\n4. Invest in your skin, it's the only one you've got\n5. Consistency beats perfection every time\n\nDon't wait until you see the damage. Start simple, start now.",
-                format: "YouTube Short",
-                duration: "60 seconds",
+                format: "YouTube Short", duration: "60 seconds",
                 hashtags: "#skincaretips #menskincare #antiaging #selfcare",
-                bestTime: "Sunday 8:30 AM",
-                estimatedReach: "6K-9K views"
+                bestTime: "Sunday 8:30 AM", estimatedReach: "6K-9K views"
             },
             {
                 title: "Debunking the 'Expensive = Better' Myth",
                 hook: "Paid $150 for this moisturizer. Here's what I learned...",
                 script: "I used to think expensive meant better.\n\n$150 luxury cream vs $35 Oak Bishop formula:\n\nWhat actually matters:\n✓ Ingredients that work (not marketing)\n✓ Proper formulation\n✓ Your skin type\n✗ Celebrity endorsements\n✗ Fancy packaging\n✗ Price tag\n\nThe $150 cream? Mostly fragrance and hope.\nThe $35 cream? Science-backed actives.\n\nYour money. Choose wisely.",
-                format: "Instagram Reel",
-                duration: "45 seconds",
+                format: "Instagram Reel", duration: "45 seconds",
                 hashtags: "#skincaretips #budgetskincare #smartskincare #oakbishop",
-                bestTime: "Tuesday 6:00 PM",
-                estimatedReach: "7K-11K views"
+                bestTime: "Tuesday 6:00 PM", estimatedReach: "7K-11K views"
             },
             {
                 title: "The Only 3 Products Every Guy Needs",
                 hook: "Overwhelmed by skincare? You only need 3 things...",
                 script: "Stop. Overthinking. This.\n\nYou don't need 12 products. You need 3:\n\n1. CLEANSER\nWash your face. Not with body soap. With actual face cleanser.\n\n2. MOISTURIZER\nHydration = healthy skin. Non-negotiable.\n\n3. SUNSCREEN\nSun damage is permanent. Prevention is cheap.\n\nThat's it. 90 seconds in the morning. Done.\n\nOak Bishop starter kit has all three. Link in bio.",
-                format: "TikTok",
-                duration: "30 seconds",
+                format: "TikTok", duration: "30 seconds",
                 hashtags: "#skincarebasics #mensgrooming #simpleskincare #skincare101",
-                bestTime: "Wednesday 8:00 AM",
-                estimatedReach: "12K-18K views"
+                bestTime: "Wednesday 8:00 AM", estimatedReach: "12K-18K views"
             },
             {
                 title: "Gym Bro Skincare: Pre vs Post Workout",
                 hook: "You take pre-workout seriously. What about your skin?",
-                script: "PRE-WORKOUT:\n- Quick cleanse to remove dirt/oil\n- Light moisturizer (no heavy stuff that'll sweat off)\n- You're good to go\n\nPOST-WORKOUT:\n- DON'T wait - bacteria loves sweat\n- Proper cleanse ASAP\n- Moisturize while skin is damp\n- Sunscreen if you're heading out\n\nYou don't skip leg day. Don't skip skincare.\n\n#gymlife meets #skincare",
-                format: "Instagram Reel",
-                duration: "35 seconds",
+                script: "PRE-WORKOUT:\n- Quick cleanse to remove dirt/oil\n- Light moisturizer (no heavy stuff that'll sweat off)\n- You're good to go\n\nPOST-WORKOUT:\n- DON'T wait - bacteria loves sweat\n- Proper cleanse ASAP\n- Moisturize while skin is damp\n- Sunscreen if you're heading out\n\nYou don't skip leg day. Don't skip skincare.",
+                format: "Instagram Reel", duration: "35 seconds",
                 hashtags: "#gymskincare #fitnessskincare #menshealth #oakbishop",
-                bestTime: "Monday 5:00 AM",
-                estimatedReach: "9K-14K views"
+                bestTime: "Monday 5:00 AM", estimatedReach: "9K-14K views"
+            },
+            {
+                title: "Date Night Prep: Skincare Edition",
+                hook: "She notices your skin. Trust me.",
+                script: "3 hours before:\n- Sheet mask for 15 minutes (yes, really)\n- Light exfoliation\n\n1 hour before:\n- Moisturize generously\n- Eye cream for dark circles\n- Lip balm (chapped lips aren't it)\n\nLast touch:\n- Blotting paper for shine\n- Light cologne on pulse points\n\nConfidence starts with how you feel in your own skin.",
+                format: "TikTok", duration: "30 seconds",
+                hashtags: "#datenight #groomingformen #menskincare #oakbishop",
+                bestTime: "Friday 5:00 PM", estimatedReach: "14K-20K views"
+            },
+            {
+                title: "What's Actually in Your Moisturizer?",
+                hook: "Flip the bottle. Can you pronounce any of that?",
+                script: "Let's decode it:\n\n✓ Hyaluronic Acid - pulls moisture INTO your skin\n✓ Niacinamide - reduces redness & pores\n✓ Ceramides - your skin's natural barrier\n✓ SPF - sun protection (non-negotiable)\n\n✗ Parabens - unnecessary preservatives\n✗ Fragrance - #1 cause of irritation\n✗ Alcohol (denat) - dries you out\n\nOak Bishop keeps it simple. Clean ingredients, real results.",
+                format: "Instagram Reel", duration: "45 seconds",
+                hashtags: "#skincarescience #ingredients #cleanbeauty #oakbishop",
+                bestTime: "Thursday 12:00 PM", estimatedReach: "8K-13K views"
+            },
+            {
+                title: "POV: Your Barber Roasts Your Skin",
+                hook: "Bro, when's the last time you moisturized?",
+                script: "Scene: Barbershop chair\n\nBarber: 'Nice fade. But bro... your skin is DRY.'\nYou: 'I use soap...'\nBarber: 'SOAP?! That's not skincare, that's survival.'\n\nCut to:\n- Barber hands you Oak Bishop cleanser\n- Quick lather, rinse\n- Moisturizer\n- Mirror reveal\n\nBarber: 'Now THAT matches the haircut.'\n\nYour barber cares. You should too.",
+                format: "TikTok/Reel", duration: "40 seconds",
+                hashtags: "#barbershop #mensgrooming #skincaretok #skintok",
+                bestTime: "Saturday 10:00 AM", estimatedReach: "15K-25K views"
+            },
+            {
+                title: "The 60-Second Fix for Tired Eyes",
+                hook: "Look like you slept 8 hours even when you didn't.",
+                script: "You stayed up too late. We've all been there.\n\nHere's the cheat code:\n\n1. Cold spoons on eyes - 30 seconds (yes, from the freezer)\n2. Eye cream - tap gently around orbital bone\n3. Caffeine serum - reduces puffiness fast\n\nBonus: Drink water. Like, right now.\n\nNo filter needed. Just science.",
+                format: "YouTube Short", duration: "45 seconds",
+                hashtags: "#tiredeyes #menskincare #quickfix #morninghack",
+                bestTime: "Monday 6:30 AM", estimatedReach: "7K-11K views"
+            },
+            {
+                title: "Skincare Routine Speedrun (Under 90 Seconds)",
+                hook: "No excuses. This takes less time than brushing your teeth.",
+                script: "TIMER STARTS\n\n0:00 - Wet face, pump cleanser\n0:15 - Massage & rinse\n0:30 - Pat dry (DON'T rub)\n0:40 - Serum, 3 drops\n0:50 - Moisturizer\n1:05 - Sunscreen\n1:20 - DONE\n\nTIMER STOPS: 1 minute 20 seconds.\n\nYou spend longer scrolling TikTok on the toilet. No more excuses.",
+                format: "TikTok", duration: "30 seconds",
+                hashtags: "#speedrun #skincareroutine #nomorexcuses #oakbishop",
+                bestTime: "Tuesday 7:00 AM", estimatedReach: "18K-28K views"
+            },
+            {
+                title: "Winter Skin Survival Guide",
+                hook: "Cold weather is waging war on your face. Fight back.",
+                script: "Winter = dry air + wind + indoor heating = wrecked skin.\n\nYour defense plan:\n\n1. Switch to a CREAM moisturizer (not lotion)\n2. Shorter, lukewarm showers (hot water strips oils)\n3. Humidifier while you sleep\n4. SPF even on cloudy days (UV doesn't take winter off)\n5. Lip balm - cracked lips are painful AND unattractive\n\nYour skin doesn't hibernate. Neither should your routine.",
+                format: "Instagram Reel", duration: "50 seconds",
+                hashtags: "#winterskincare #dryskin #seasonalskincare #oakbishop",
+                bestTime: "Sunday 9:00 AM", estimatedReach: "6K-10K views"
+            },
+            {
+                title: "I Tried a Korean Skincare Routine for 30 Days",
+                hook: "10 steps. 30 days. Here's what happened to my face...",
+                script: "Week 1: This is insane. 10 products?! Who has time?\nWeek 2: Okay... my skin feels kinda different.\nWeek 3: People are noticing. 'Did you do something?'\nWeek 4: Clearest skin of my life. But...\n\nThe truth? You DON'T need 10 steps.\nI got 90% of the results from just 3 key products.\n\nThe lesson: Consistency > Complexity\n\nOak Bishop: The 3 products that actually matter.",
+                format: "YouTube Short", duration: "60 seconds",
+                hashtags: "#kbeauty #skincarechallenge #30daychallenge #oakbishop",
+                bestTime: "Saturday 9:00 AM", estimatedReach: "11K-17K views"
+            },
+            {
+                title: "What Happens When You Stop Using Sunscreen",
+                hook: "Day 1 vs Day 365 without SPF. The difference is scary.",
+                script: "Without SPF:\n\n1 month: Nothing visible. You think you're fine.\n6 months: Subtle uneven tone forming.\n1 year: Dark spots appearing. Early wrinkle lines.\n5 years: Visible sun damage. Leather texture starting.\n10 years: You look 10 years older than friends who wore SPF.\n\n90% of visible aging is from sun damage. NINETY PERCENT.\n\nSPF isn't optional. It's the #1 anti-aging product that exists.\n\nOak Bishop Daily Shield. Every. Single. Day.",
+                format: "Instagram Reel", duration: "45 seconds",
+                hashtags: "#sunscreen #spf #antiaging #skindamage #oakbishop",
+                bestTime: "Wednesday 12:00 PM", estimatedReach: "10K-16K views"
+            },
+            {
+                title: "Asking Women What They Notice First",
+                hook: "We asked 50 women. The answers might surprise you.",
+                script: "Street interview style:\n\n'What's the first thing you notice about a guy?'\n\n- 'His skin, honestly.' (multiple women)\n- 'Clean skin and nice smile'\n- 'When a guy has clear skin, it shows he takes care of himself'\n- 'Acne doesn't bother me, but like... moisturize at least?'\n- 'Good skin = good hygiene in my mind'\n\nThe data is in. Your skin matters more than you think.\n\nStart simple. Start now.",
+                format: "TikTok/Reel", duration: "35 seconds",
+                hashtags: "#streetinterview #datingadvice #mensgrooming #skincaretok",
+                bestTime: "Friday 7:00 PM", estimatedReach: "20K-35K views"
+            },
+            {
+                title: "Your Razor Is Ruining Your Skin",
+                hook: "That burning sensation after shaving? That's damage.",
+                script: "Shaving mistakes destroying your skin:\n\n✗ Dry shaving (ouch)\n✗ Old dull blades (hello razor bumps)\n✗ Shaving against the grain (ingrown city)\n✗ Skipping aftercare\n\nThe fix:\n\n✓ Warm water first - opens pores\n✓ Quality shave cream - not foam from a can\n✓ Sharp blade, WITH the grain\n✓ Cold rinse after\n✓ Moisturize immediately\n\nYour face isn't a lawn. Treat it better.",
+                format: "Instagram Reel", duration: "40 seconds",
+                hashtags: "#shaving #razorburn #groomingformen #oakbishop",
+                bestTime: "Thursday 8:00 AM", estimatedReach: "9K-14K views"
+            },
+            {
+                title: "Dad Tries Skincare for the First Time",
+                hook: "My dad hasn't used anything except bar soap for 40 years...",
+                script: "The setup: Dad, 62. Skincare history: Irish Spring. That's it.\n\nDay 1: 'What is this fancy stuff?'\nMe: 'Just cleanser, moisturizer, and sunscreen.'\nDad: 'Three things?! That's a lot.'\n\nDay 7: 'My face feels... soft?'\nDay 14: 'Your mother noticed.'\nDay 30: *orders his own set*\n\nIt's never too late to start.\n\nOak Bishop: Simple enough for dads, effective enough for everyone.",
+                format: "YouTube Short", duration: "60 seconds",
+                hashtags: "#dadtok #familycontent #skincarebeginner #oakbishop",
+                bestTime: "Sunday 10:00 AM", estimatedReach: "12K-20K views"
+            },
+            {
+                title: "Acne Scars: What Actually Works",
+                hook: "I spent $2,000 on treatments. Here's what was worth it.",
+                script: "What DOESN'T work:\n✗ Lemon juice (please stop)\n✗ Toothpaste (it's for teeth)\n✗ Picking at them (making it worse)\n\nWhat DOES work:\n✓ Retinol - speeds cell turnover (start slow)\n✓ Vitamin C serum - brightens dark spots\n✓ Chemical exfoliant (AHA/BHA) - resurfaces skin\n✓ Sunscreen - prevents scars from darkening\n✓ Patience - real results take 3-6 months\n\nYour scars tell a story. But they don't have to be permanent.",
+                format: "TikTok", duration: "45 seconds",
+                hashtags: "#acnescars #skincaretips #acnetreatment #realresults",
+                bestTime: "Wednesday 6:00 PM", estimatedReach: "13K-19K views"
+            },
+            {
+                title: "Travel Skincare: Hotel Room Edition",
+                hook: "Hotels destroy your skin. Here's how to fight back.",
+                script: "Hotel skin killers:\n- Recycled dry air\n- Hard water\n- Sketchy free soap\n- Disrupted routine\n\nYour travel kit (fits in a Ziploc):\n1. Mini cleanser\n2. Travel moisturizer\n3. SPF stick (no spill risk)\n4. Sheet mask for the plane\n\nPro tips:\n- Run the shower hot before bed for humidity\n- Don't touch the hotel face towels with products\n- Stay hydrated (water, not minibar)\n\nTravel smart. Oak Bishop Travel Kit - coming soon.",
+                format: "Instagram Reel", duration: "40 seconds",
+                hashtags: "#travelskincare #businesstravel #travelkit #oakbishop",
+                bestTime: "Thursday 5:00 PM", estimatedReach: "7K-12K views"
+            },
+            {
+                title: "Blind Test: Drugstore vs Oak Bishop",
+                hook: "Can people actually tell the difference? Let's find out.",
+                script: "Setup: Two identical jars. One drugstore, one Oak Bishop.\n\n5 testers. Blind application on each hand.\n\nResults:\n- 4/5 preferred the Oak Bishop side\n- 'This one absorbs faster'\n- 'No greasy feeling'\n- 'Smells clean, not perfumey'\n\nThe surprise? Oak Bishop is only $12 more.\n\nYou don't need luxury. You need quality.\n\nLink in bio to try it yourself.",
+                format: "TikTok/Reel", duration: "35 seconds",
+                hashtags: "#blindtest #skincare #honestreviews #oakbishop",
+                bestTime: "Saturday 11:00 AM", estimatedReach: "16K-24K views"
             }
         ];
 
+        let currentIdeas = [];
+        let savedIdeas = JSON.parse(localStorage.getItem('oakbishop-saved') || '[]');
+
+        // Shuffle and pick n items from array
+        function pickRandom(arr, n) {
+            const shuffled = [...arr].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, n);
+        }
+
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
+            currentIdeas = pickRandom(ideaPool, 6);
             showTab('ideas');
-            displayIdeas(mockIdeas);
+            displayIdeas(currentIdeas);
+            updateSavedCount();
         });
 
         function showTab(tabName) {
-            // Hide all tabs
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.add('hidden');
-            });
-            
-            // Remove active state from all buttons
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-gray-100', 'text-gray-900');
-            });
-            
-            // Show selected tab
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('bg-gray-100', 'text-gray-900'));
             document.getElementById(tabName + '-tab').classList.remove('hidden');
-            
-            // Add active state to button
             document.getElementById('tab-' + tabName).classList.add('bg-gray-100', 'text-gray-900');
+            if (tabName === 'saved') displaySavedIdeas();
         }
 
-        function displayIdeas(ideas) {
-            const grid = document.getElementById('ideas-grid');
-            grid.innerHTML = ideas.map((idea, index) => `
+        function isIdeaSaved(idea) {
+            return savedIdeas.some(s => s.title === idea.title);
+        }
+
+        function updateSavedCount() {
+            const badge = document.getElementById('saved-count');
+            if (savedIdeas.length > 0) {
+                badge.textContent = savedIdeas.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function ideaCardHTML(idea, index, source) {
+            const saved = isIdeaSaved(idea);
+            const saveBtn = source === 'saved'
+                ? `<button onclick="removeSavedIdea('${idea.title.replace(/'/g, "\\'")}')" class="px-4 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-colors">✕ Remove</button>`
+                : `<button onclick="toggleSave(${index})" class="px-4 py-2 border ${saved ? 'border-purple-400 bg-purple-50 text-purple-700' : 'border-gray-300 text-gray-700 hover:bg-gray-50'} rounded-lg transition-colors">${saved ? '♥ Saved' : '♡ Save'}</button>`;
+
+            return `
                 <div class="bg-white rounded-lg shadow card-hover overflow-hidden">
                     <div class="p-6">
                         <div class="flex items-center justify-between mb-4">
                             <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">${idea.format}</span>
                             <span class="text-sm text-gray-500">${idea.duration}</span>
                         </div>
-                        
                         <h3 class="text-xl font-bold text-gray-900 mb-2">${idea.title}</h3>
                         <p class="text-gray-600 mb-4 italic">"${idea.hook}"</p>
-                        
                         <div class="bg-gray-50 rounded-lg p-4 mb-4">
                             <p class="text-sm text-gray-700 whitespace-pre-line">${idea.script.substring(0, 150)}...</p>
                         </div>
-                        
                         <div class="space-y-2 mb-4 text-sm">
                             <div class="flex items-center text-gray-600">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                                </svg>
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
                                 ${idea.hashtags}
                             </div>
                             <div class="flex items-center text-gray-600">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 Best time: ${idea.bestTime}
                             </div>
                             <div class="flex items-center text-gray-600">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                                </svg>
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                 Estimated: ${idea.estimatedReach}
                             </div>
                         </div>
-                        
                         <div class="flex space-x-3">
-                            <button onclick="useIdea(${index})" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
-                                ✓ Use This Idea
+                            <button onclick="viewFullScript(${index}, '${source}')" class="flex-1 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                                View Full Script
                             </button>
-                            <button onclick="viewFullScript(${index})" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
-                                View Script
-                            </button>
+                            ${saveBtn}
                         </div>
                     </div>
-                </div>
-            `).join('');
+                </div>`;
         }
 
-        function useIdea(index) {
-            const idea = mockIdeas[index];
-            alert(`Great choice! "${idea.title}" has been moved to your content calendar.\n\nNext steps:\n1. Film your video\n2. Upload via the Upload tab\n3. Schedule for ${idea.bestTime}`);
+        function displayIdeas(ideas) {
+            const grid = document.getElementById('ideas-grid');
+            grid.innerHTML = ideas.map((idea, i) => ideaCardHTML(idea, i, 'current')).join('');
         }
 
-        function viewFullScript(index) {
-            const idea = mockIdeas[index];
-            alert(`FULL SCRIPT: ${idea.title}\n\n${idea.script}\n\nHashtags: ${idea.hashtags}\n\nRecommended posting time: ${idea.bestTime}\nEstimated reach: ${idea.estimatedReach}`);
+        function displaySavedIdeas() {
+            const grid = document.getElementById('saved-grid');
+            const empty = document.getElementById('no-saved');
+            if (savedIdeas.length === 0) {
+                grid.innerHTML = '';
+                grid.appendChild(empty);
+                empty.classList.remove('hidden');
+            } else {
+                grid.innerHTML = savedIdeas.map((idea, i) => ideaCardHTML(idea, i, 'saved')).join('');
+            }
+        }
+
+        function toggleSave(index) {
+            const idea = currentIdeas[index];
+            if (isIdeaSaved(idea)) {
+                savedIdeas = savedIdeas.filter(s => s.title !== idea.title);
+            } else {
+                savedIdeas.push({ ...idea, savedAt: new Date().toISOString() });
+            }
+            localStorage.setItem('oakbishop-saved', JSON.stringify(savedIdeas));
+            updateSavedCount();
+            displayIdeas(currentIdeas);
+            showNotification(isIdeaSaved(idea) ? '♥ Idea saved!' : 'Removed from saved');
+        }
+
+        function removeSavedIdea(title) {
+            savedIdeas = savedIdeas.filter(s => s.title !== title);
+            localStorage.setItem('oakbishop-saved', JSON.stringify(savedIdeas));
+            updateSavedCount();
+            displaySavedIdeas();
+            showNotification('Idea removed');
+        }
+
+        function clearSavedIdeas() {
+            if (savedIdeas.length === 0) return;
+            if (!confirm('Remove all saved ideas?')) return;
+            savedIdeas = [];
+            localStorage.setItem('oakbishop-saved', JSON.stringify(savedIdeas));
+            updateSavedCount();
+            displaySavedIdeas();
+        }
+
+        function viewFullScript(index, source) {
+            const idea = source === 'saved' ? savedIdeas[index] : currentIdeas[index];
+            // Build a modal overlay instead of alert
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+            overlay.innerHTML = `
+                <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full max-h-[80vh] overflow-y-auto p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-gray-900">${idea.title}</h3>
+                        <button onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-gray-600 text-2xl leading-none">&times;</button>
+                    </div>
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">${idea.format}</span>
+                    <span class="ml-2 text-sm text-gray-500">${idea.duration}</span>
+                    <p class="mt-4 text-gray-600 italic">"${idea.hook}"</p>
+                    <div class="mt-4 bg-gray-50 rounded-lg p-4">
+                        <p class="text-sm text-gray-800 whitespace-pre-line">${idea.script}</p>
+                    </div>
+                    <div class="mt-4 space-y-1 text-sm text-gray-600">
+                        <p><strong>Hashtags:</strong> ${idea.hashtags}</p>
+                        <p><strong>Best time:</strong> ${idea.bestTime}</p>
+                        <p><strong>Estimated reach:</strong> ${idea.estimatedReach}</p>
+                    </div>
+                    <button onclick="this.closest('.fixed').remove()" class="mt-6 w-full bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">Close</button>
+                </div>`;
+            document.body.appendChild(overlay);
         }
 
         function generateNewIdeas() {
-            const button = event.target;
+            const button = document.querySelector('[onclick="generateNewIdeas()"]');
             button.innerHTML = '<svg class="animate-spin h-5 w-5 mx-auto" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
             button.disabled = true;
-            
+
             setTimeout(() => {
+                currentIdeas = pickRandom(ideaPool, 6);
+                displayIdeas(currentIdeas);
                 button.innerHTML = '<svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Generate New Ideas</span>';
                 button.disabled = false;
-                
-                // Show success notification
-                const notification = document.createElement('div');
-                notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg';
-                notification.textContent = '✓ Generated 6 new content ideas based on your latest analytics!';
-                document.body.appendChild(notification);
-                
-                setTimeout(() => notification.remove(), 3000);
-            }, 2000);
+                showNotification('✓ Generated 6 fresh content ideas!');
+            }, 1500);
+        }
+
+        function showNotification(msg) {
+            const n = document.createElement('div');
+            n.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-opacity';
+            n.textContent = msg;
+            document.body.appendChild(n);
+            setTimeout(() => { n.style.opacity = '0'; setTimeout(() => n.remove(), 300); }, 2500);
         }
     </script>
 </body>
